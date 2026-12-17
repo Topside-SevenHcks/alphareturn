@@ -1,71 +1,73 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#080d18">
+  <meta name="theme-color" content="#08131d">
   <title>AlphaReturn | Member Portal</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <main class="login-container">
+  <main class="login-container" id="authView">
     <div class="logo">ALPHA<span>RETURN</span></div>
     <p class="subtitle">MEMBER PORTAL</p>
-
     <section id="loginSection">
-      <h1>Welcome Back</h1>
-      <p class="description">Sign in to your account</p>
-
+      <h1>Welcome Back</h1><p class="description">Sign in to your account</p>
       <form id="loginForm">
-        <label for="loginPhone">PHONE NUMBER (+63)</label>
-        <input id="loginPhone" type="tel" placeholder="9XXXXXXXXX" required>
-
-        <label for="loginPassword">PASSWORD</label>
-        <input id="loginPassword" type="password" required>
-
-        <button type="submit">LOGIN</button>
-        <p id="loginMessage" role="status"></p>
+        <label for="loginPhone">PHONE NUMBER (+63)</label><input id="loginPhone" type="tel" placeholder="9XXXXXXXXX" required autocomplete="username">
+        <label for="loginPassword">PASSWORD</label><input id="loginPassword" type="password" required autocomplete="current-password">
+        <button type="submit">LOGIN</button><p id="loginMessage" class="message" role="status"></p>
       </form>
-
-      <p>Don't have an account?
-        <a href="#" id="showRegister">Register</a>
-      </p>
+      <p class="switch-auth">Don't have an account? <a href="#" id="showRegister">Register</a></p>
     </section>
-
     <section id="registerSection" hidden>
-      <h1>Create Account</h1>
-      <p class="description">Join AlphaReturn</p>
-
+      <h1>Create Account</h1><p class="description">Create your AlphaReturn account</p>
       <form id="registerForm">
-        <label for="registerPhone">PHONE NUMBER (+63)</label>
-        <input id="registerPhone" type="tel" placeholder="9XXXXXXXXX" required>
-
-        <label for="registerPassword">PASSWORD</label>
-        <input id="registerPassword" type="password" minlength="8" required>
-
-        <label for="confirmPassword">CONFIRM PASSWORD</label>
-        <input id="confirmPassword" type="password" minlength="8" required>
-
-        <label>CAPTCHA</label>
-        <div id="captchaText"></div>
-        <button type="button" id="refreshCaptcha">Refresh CAPTCHA</button>
-        <input id="captchaAnswer" type="text" placeholder="Enter CAPTCHA" required>
-
-        <button type="submit">REGISTER</button>
-        <p id="registerMessage" role="status"></p>
+        <label for="registerPhone">PHONE NUMBER (+63)</label><input id="registerPhone" type="tel" placeholder="9XXXXXXXXX" required autocomplete="tel-national">
+        <label for="registerPassword">PASSWORD</label><input id="registerPassword" type="password" minlength="8" required autocomplete="new-password">
+        <label for="confirmPassword">CONFIRM PASSWORD</label><input id="confirmPassword" type="password" minlength="8" required autocomplete="new-password">
+        <label>CAPTCHA</label><div id="captchaText" class="captcha"></div><button type="button" class="button-secondary" id="refreshCaptcha">Refresh CAPTCHA</button>
+        <input id="captchaAnswer" type="text" placeholder="Enter CAPTCHA" required autocomplete="off">
+        <button type="submit">REGISTER</button><p id="registerMessage" class="message" role="status"></p>
       </form>
-
-      <p>Already have an account?
-        <a href="#" id="showLogin">Login</a>
-      </p>
+      <p class="switch-auth">Already have an account? <a href="#" id="showLogin">Login</a></p>
     </section>
-
     <p class="footer">ALPHARETURN © 2026</p>
   </main>
 
+  <div id="appView" class="app-shell" hidden>
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#hub">ALPHA<span>RETURN</span><small>MEMBER PORTAL</small></a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="#hub" class="nav-link active" data-page="hub"><span>⌂</span> Hub</a>
+        <a href="#plans" class="nav-link" data-page="plans"><span>▤</span> Plans</a>
+        <a href="#network" class="nav-link" data-page="network"><span>◎</span> Network</a>
+        <a href="#account" class="nav-link" data-page="account"><span>◉</span> Account</a>
+        <a href="#admin" class="nav-link admin-only" data-page="admin" hidden><span>⚙</span> Admin panel</a>
+      </nav>
+      <div class="sidebar-bottom"><div class="online-dot">● <span>Connected account</span></div><button id="logoutButton" class="logout-button">↪ Sign out</button></div>
+    </aside>
+    <main class="main-content">
+      <header class="topbar"><button id="menuButton" class="menu-button" aria-label="Toggle menu">☰</button><div><p class="eyebrow">ALPHARETURN / <span id="breadcrumb">HUB</span></p><h2 id="pageHeading">Member Hub</h2></div><div class="topbar-right"><span class="status-pill"><i></i> Account active</span><div class="avatar" id="avatarInitial">M</div></div></header>
+      <div id="globalMessage" class="global-message" role="status"></div>
+      <section class="page-section" id="page-hub">
+        <div class="welcome-panel"><div><p class="eyebrow light">YOUR MEMBER SPACE</p><h1>Welcome back, <span id="welcomeName">Member</span></h1><p>Here is a summary of the information associated with your account.</p></div><div class="welcome-mark">A</div></div>
+        <div class="section-heading"><div><p class="eyebrow">OVERVIEW</p><h3>Account summary</h3></div><span class="muted" id="joinedDate">Member account</span></div>
+        <div class="stat-grid">
+          <article class="stat-card"><span class="stat-icon">▤</span><p>My records</p><strong id="investmentCount">—</strong><small>Investment records</small></article>
+          <article class="stat-card"><span class="stat-icon">◈</span><p>Points entries</p><strong id="pointsCount">—</strong><small>Ledger entries</small></article>
+          <article class="stat-card"><span class="stat-icon">↗</span><p>Open requests</p><strong id="requestCount">—</strong><small>Withdrawal / renewal</small></article>
+        </div>
+        <div class="content-grid"><article class="panel"><div class="panel-heading"><div><p class="eyebrow">LATEST</p><h3>My records</h3></div><a href="#account" class="text-link">View account →</a></div><div id="recentRecords" class="record-list"><p class="muted">Loading records…</p></div></article><article class="panel notice-panel"><span class="notice-icon">✦</span><p class="eyebrow">MEMBER NOTICE</p><h3>Stay informed</h3><p>Check your account records and the plan information shown in your portal. For questions, use your official support channel.</p><div class="notice-foot">Information is displayed from your account records.</div></article></div>
+      </section>
+      <section class="page-section" id="page-plans" hidden><div class="section-heading"><div><p class="eyebrow">AVAILABLE INFORMATION</p><h3>Plan details</h3><p class="muted">Descriptions and terms currently listed in the portal.</p></div></div><div id="plansList" class="plan-grid"><p class="muted">Loading plan information…</p></div></section>
+      <section class="page-section" id="page-network" hidden><div class="section-heading"><div><p class="eyebrow">NETWORK</p><h3>Network overview</h3><p class="muted">No referral or network data is currently available in the connected database.</p></div></div><article class="panel empty-panel"><span>◎</span><h3>Network data not configured</h3><p>This section will display verified network information if an authorized data source is added.</p></article></section>
+      <section class="page-section" id="page-account" hidden><div class="section-heading"><div><p class="eyebrow">PERSONAL INFORMATION</p><h3>My account</h3></div></div><div class="content-grid"><article class="panel"><h3>Profile</h3><div class="detail-row"><span>Full name</span><strong id="profileName">—</strong></div><div class="detail-row"><span>Username</span><strong id="profileUsername">—</strong></div><div class="detail-row"><span>Account role</span><strong id="profileRole">Member</strong></div><div class="detail-row"><span>Joined</span><strong id="profileCreated">—</strong></div></article><article class="panel"><h3>Account records</h3><div id="accountRecords" class="record-list"></div></article></div></section>
+      <section class="page-section" id="page-admin" hidden><div class="section-heading"><div><p class="eyebrow">RESTRICTED AREA</p><h3>Admin overview</h3><p class="muted">Read-only administrative view of existing records. Changes to financial records are not available here.</p></div><span class="admin-badge">ADMIN ACCESS</span></div><div class="stat-grid"><article class="stat-card"><p>Member profiles</p><strong id="adminMembers">—</strong><small>Visible profiles</small></article><article class="stat-card"><p>Plan entries</p><strong id="adminPlans">—</strong><small>All plan records</small></article><article class="stat-card"><p>Audit entries</p><strong id="adminAudit">—</strong><small>Available audit logs</small></article></div><div class="content-grid"><article class="panel"><h3>Member directory</h3><div id="adminMemberList" class="record-list"><p class="muted">Loading…</p></div></article><article class="panel"><h3>Recent audit activity</h3><div id="adminAuditList" class="record-list"><p class="muted">Loading…</p></div></article></div></section>
+      <footer class="app-footer">AlphaReturn <span>•</span> Account information portal</footer>
+    </main>
+  </div>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="config.js"></script>
-  <script src="app.js"></script>
+  <script src="config.js"></script><script src="app.js"></script>
 </body>
 </html>
