@@ -9,38 +9,57 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-
   <main class="login-container">
     <div class="logo">ALPHA<span>RETURN</span></div>
     <p class="subtitle">MEMBER PORTAL</p>
 
-    <h1>Welcome Back</h1>
-    <p class="description">Sign in to your account</p>
+    <section id="loginSection">
+      <h1>Welcome Back</h1>
+      <p class="description">Sign in to your account</p>
 
-    <form id="loginForm">
-      <label for="username">ENTER YOUR NUMBER:</label>
-      <input
-        id="username"
-        name="username"
-        type="text"
-        placeholder="Enter your username"
-        autocomplete="username"
-        required
-      >
+      <form id="loginForm">
+        <label for="loginPhone">PHONE NUMBER (+63)</label>
+        <input id="loginPhone" type="tel" placeholder="9XXXXXXXXX" required>
 
-      <label for="password">ENTER YOUR PASSWORD:</label>
-      <input
-        id="password"
-        name="password"
-        type="password"
-        placeholder="Enter your password"
-        autocomplete="current-password"
-        required
-      >
+        <label for="loginPassword">PASSWORD</label>
+        <input id="loginPassword" type="password" required>
 
-      <button type="submit">LOGIN</button>
-      <p id="message" role="status"></p>
-    </form>
+        <button type="submit">LOGIN</button>
+        <p id="loginMessage" role="status"></p>
+      </form>
+
+      <p>Don't have an account?
+        <a href="#" id="showRegister">Register</a>
+      </p>
+    </section>
+
+    <section id="registerSection" hidden>
+      <h1>Create Account</h1>
+      <p class="description">Join AlphaReturn</p>
+
+      <form id="registerForm">
+        <label for="registerPhone">PHONE NUMBER (+63)</label>
+        <input id="registerPhone" type="tel" placeholder="9XXXXXXXXX" required>
+
+        <label for="registerPassword">PASSWORD</label>
+        <input id="registerPassword" type="password" minlength="8" required>
+
+        <label for="confirmPassword">CONFIRM PASSWORD</label>
+        <input id="confirmPassword" type="password" minlength="8" required>
+
+        <label>CAPTCHA</label>
+        <div id="captchaText"></div>
+        <button type="button" id="refreshCaptcha">Refresh CAPTCHA</button>
+        <input id="captchaAnswer" type="text" placeholder="Enter CAPTCHA" required>
+
+        <button type="submit">REGISTER</button>
+        <p id="registerMessage" role="status"></p>
+      </form>
+
+      <p>Already have an account?
+        <a href="#" id="showLogin">Login</a>
+      </p>
+    </section>
 
     <p class="footer">ALPHARETURN © 2026</p>
   </main>
@@ -48,6 +67,5 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="config.js"></script>
   <script src="app.js"></script>
-
 </body>
 </html>
