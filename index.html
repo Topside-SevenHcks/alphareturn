@@ -4,10 +4,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>AlphaReturn</title>
+  <meta name="theme-color" content="#080d18">
+  <title>AlphaReturn | Member Portal</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+
   <main class="login-container">
     <div class="logo">ALPHA<span>RETURN</span></div>
     <p class="subtitle">MEMBER PORTAL</p>
@@ -16,16 +18,36 @@
     <p class="description">Sign in to your account</p>
 
     <form id="loginForm">
-      <label>Phone Number</label>
-      <input id="phone" type="tel" placeholder="09XXXXXXXXX" required>
+      <label for="username">ENTER YOUR NUMBER:</label>
+      <input
+        id="username"
+        name="username"
+        type="text"
+        placeholder="Enter your username"
+        autocomplete="username"
+        required
+      >
 
-      <label>Password</label>
-      <input id="password" type="password" placeholder="Enter password" required>
+      <label for="password">ENTER YOUR PASSWORD:</label>
+      <input
+        id="password"
+        name="password"
+        type="password"
+        placeholder="Enter your password"
+        autocomplete="current-password"
+        required
+      >
 
       <button type="submit">LOGIN</button>
+      <p id="message" role="status"></p>
     </form>
 
     <p class="footer">ALPHARETURN © 2026</p>
   </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+
 </body>
 </html>
